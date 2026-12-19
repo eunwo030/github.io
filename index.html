@@ -1,30 +1,162 @@
 <!DOCTYPE html>
-<!-- 이 문서는 HTML5 문서라고 브라우저에 알려줘요 -->
 <html lang="ko">
-<!-- lang="ko": 이 페이지의 언어는 한국어 -->
 <head>
-	<!-- head: 화면에는 안 보이는 설정 정보를 넣는 곳 -->
-
-	<meta charset="UTF-8">
-	<!-- 한글이 깨지지 않게 하는 글자 인코딩 설정 -->
-
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<!-- 모바일에서 화면 폭에 맞춰 보이게 하는 설정 (반응형 필수) -->
-
-	<title>내 포트폴리오</title>
-	<!-- 브라우저 탭에 뜨는 제목 -->
-
-	<link rel="stylesheet" href="css/style.css">
-	<!-- CSS 파일 연결: 디자인(색, 크기, 배치)을 담당하는 파일 -->
-
-	<script src="js/main.js" defer></script>
-	<!-- JS 파일 연결: 동작(클릭, 스크롤 등)을 담당하는 파일 -->
-	<!-- defer: HTML을 끝까지 다 읽은 다음에 JS를 실행하라는 뜻 -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>내 포트폴리오</title>
+  <!-- CSS 연결 (디자인) -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- JS 연결 (동작), defer = HTML을 다 읽은 뒤 실행 -->
+  <script src="js/main.js" defer></script>
 </head>
 <body>
-	<!-- body: 실제로 화면에 보이는 내용을 넣는 곳 -->
 
-	<h1>Hello</h1>
-	<!-- 큰 제목. 지금은 연결 테스트용이에요 -->
+  <!-- ===================== 1. 헤더 (맨 위 메뉴 바) ===================== -->
+  <!-- header: 페이지 맨 위 영역이라는 뜻의 시맨틱 태그 -->
+  <header class="header">
+    <!-- nav: "여기는 메뉴(내비게이션)다"라는 뜻 -->
+    <nav class="nav">
+      <!-- 로고: 누르면 맨 위(#hero)로 이동 -->
+      <a href="#hero" class="logo">MyPortfolio</a>
+
+      <!-- 메뉴 목록. ul = 순서 없는 목록, li = 목록의 한 항목 -->
+      <!-- href="#about" 처럼 #id 를 쓰면 그 id를 가진 섹션으로 이동해요 -->
+      <ul class="nav-menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <!-- 다크 모드 버튼 (동작은 나중에 JS로 연결) -->
+      <!-- aria-label: 화면 낭독기가 읽어주는 버튼 설명 -->
+      <button class="theme-toggle" aria-label="다크 모드 전환">🌙</button>
+
+      <!-- 햄버거 버튼: 모바일에서만 보이게 CSS로 처리할 예정 -->
+      <button class="hamburger" aria-label="메뉴 열기">☰</button>
+    </nav>
+  </header>
+
+  <!-- main: 이 페이지의 핵심 내용이라는 뜻 (페이지에 하나만) -->
+  <main>
+
+    <!-- ===================== 2. Hero (첫 화면 인사) ===================== -->
+    <!-- section: 주제별로 묶은 구역. id는 메뉴 링크가 찾아올 이름표 -->
+    <section id="hero" class="hero">
+      <h1>안녕하세요!<br>저는 <span class="highlight">배은우</span>입니다.</h1>
+      <p>웹 개발을 배우고 있는 예비 개발자예요.</p>
+      <!-- CTA 버튼: 방문자가 다음 행동을 하도록 유도하는 버튼 -->
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary">프로젝트 보기</a>
+        <a href="#contact" class="btn btn-outline">연락하기</a>
+      </div>
+    </section>
+
+    <!-- ===================== 3. About (자기소개) ===================== -->
+    <section id="about" class="about">
+      <h2>About Me</h2>
+      <div class="about-content">
+        <!-- img: 이미지. src = 파일 경로, alt = 이미지가 안 보일 때 대신 읽히는 설명 (필수!) -->
+        <!-- images 폴더에 profile.jpg 라는 이름으로 사진을 넣어두세요 -->
+        <img src="images/profile.jpg" alt="웃고 있는 이름의 프로필 사진" class="profile-img">
+        <p>
+          저는 국내외에서 대체되지 않는 어딜가나 핵심인력인 사람이 되고싶습니다. 
+          그 목표를 이루기 위해서 많은 경험들을 쌓고자 많은 교내외활동 또 2월에는 미국이라는 해외경험도
+          해볼 예정입니다. 또 저는 개발자로서의 역량을 키우기 위해 이렇게 웹개발 공부도 해보고있으며 
+          대전_코디세이 프로그램을 통해 배우고있는 중입니다. 
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== 4. Skills (기술 스택) ===================== -->
+    <section id="skills" class="skills">
+      <h2>Skills</h2>
+      <ul class="skill-list">
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>Git</li>
+      </ul>
+    </section>
+    <!-- ===================== Awards (수상 및 장학) ===================== -->
+<section id="awards" class="awards">   <!-- id="awards" = 메뉴가 찾아올 이름표 -->
+  <h2>Awards</h2>                       <!-- 섹션 제목 -->
+  <ul class="award-list">               <!-- 수상 목록 시작 -->
+    <!-- article = 그 자체로 의미가 완성되는 독립된 내용 한 덩어리 -->
+    <li>
+      <article class="award-item">
+        <h3>총장 명예학생</h3>            <!-- 수상명 -->
+        <p>2026 · 전남대학교</p>          <!-- 연도와 기관 -->
+      </article>
+    </li>
+    <li>
+      <article class="award-item">
+        <h3>국가우수장학생 (이공계)</h3>
+        <p>2026 · 한국장학재단</p>
+      </article>
+    </li>
+  </ul>
+</section>
+
+    <!-- ===================== 5. Projects (GitHub API로 채울 곳) ===================== -->
+    <section id="projects" class="projects">
+      <h2>Projects</h2>
+      <!-- 지금은 비어 있어요. 나중에 JS가 GitHub에서 저장소 목록을 가져와 여기에 카드를 넣어요 -->
+      <div class="project-grid"></div>
+    </section>
+
+    <!-- ===================== 6. Contact (문의 폼) ===================== -->
+    <section id="contact" class="contact">
+      <h2>Contact</h2>
+      <!-- form: 입력 양식. novalidate = 브라우저 기본 검사 끄고 우리가 JS로 직접 검사 -->
+      <form class="contact-form" novalidate>
+
+        <!-- 이름 입력 칸 -->
+        <div class="form-group">
+          <!-- label의 for 값과 input의 id 값이 같아야 서로 연결돼요 (라벨 클릭 시 입력칸 선택됨) -->
+          <label for="name">이름</label>
+          <input type="text" id="name" name="name">
+          <!-- 에러 메시지가 나타날 자리 (지금은 비어 있음) -->
+          <span class="error-msg"></span>
+        </div>
+
+        <!-- 이메일 입력 칸 --> 
+        <div class="form-group">
+          <label for="email">이메일</label>
+          <input type="email" id="email" name="email">
+          <span class="error-msg"></span>
+        </div>
+
+        <!-- 메시지 입력 칸. textarea = 여러 줄 입력 -->
+        <div class="form-group">
+          <label for="message">메시지</label>
+          <textarea id="message" name="message" rows="5"></textarea>
+          <span class="error-msg"></span>
+        </div>
+
+        <!-- type="submit": 누르면 폼이 제출되는 버튼 -->
+        <button type="submit" class="btn btn-primary">보내기</button>
+        <!-- 제출 성공 메시지가 나타날 자리 -->
+        <p class="form-success"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- ===================== 7. Footer (맨 아래) ===================== -->
+  <!-- footer: 페이지 맨 아래 영역이라는 뜻 -->
+  <footer class="footer">
+    <!-- &copy; 는 ⓒ 기호로 바뀌어 보여요 -->
+    <p>&copy; 2026 이름. All rights reserved.</p>
+    <div class="social-links">
+      <!-- target="_blank": 새 탭에서 열기 -->
+      <a href="https://github.com/eunwo030" target="_blank">GitHub</a>
+      <a href="#" target="_blank">LinkedIn</a>
+    </div>
+  </footer>
+
+  <!-- 맨 위로 가기 버튼 (스크롤 300px 넘으면 보이게 나중에 JS로 처리) -->
+  <button class="scroll-top" aria-label="맨 위로 이동">↑</button>
+
 </body>
 </html>
