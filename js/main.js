@@ -206,8 +206,6 @@ const renderProjects = () => {
         <p>프로젝트를 불러올 수 없습니다.</p>
         <button class="btn btn-primary retry-btn">다시 시도</button>
       </div>`;
-    // 버튼은 방금 새로 만들어졌으니 지금 이벤트를 연결해요
-    document.querySelector('.retry-btn').addEventListener('click', fetchProjects);
   } else if (status === 'empty') {
     projectGrid.innerHTML = `<p class="status-msg">표시할 프로젝트가 없습니다.</p>`;
   } else {
@@ -241,5 +239,14 @@ const fetchProjects = async () => {
 
   renderProjects();
 };
+
+// 이벤트 위임: 다시 시도 버튼은 나중에 innerHTML로 새로 생기므로
+// 항상 존재하는 부모(.project-grid)에 리스너를 한 번만 걸고,
+// 실제로 클릭된 요소(event.target)가 재시도 버튼인지 확인해요.
+projectGrid.addEventListener('click', (event) => {
+  if (event.target.closest('.retry-btn')) {
+    fetchProjects();
+  }
+});
 
 fetchProjects();   // 페이지 열릴 때 실행
